@@ -34,18 +34,18 @@ Get your API key from the [Compresto Dashboard](https://compresto.app/dashboard)
   </Card>
 </CardGroup>
 
-## Rate Limits
+## Plans and Limits
 
-The API enforces per-user rate limits based on your subscription plan:
+| Plan | Monthly quota | Past the quota | Rate limit | Max file size |
+|------|---------------|----------------|------------|---------------|
+| Free | 500 requests | Requests return `429` | 60 req/min | 10MB |
+| Pro | 5,000 requests | $1 per 1,000 extra requests | 60 req/min | 50MB |
+| Business | 50,000 requests | $0.60 per 1,000 extra requests | 200 req/min | 100MB |
 
-| Plan | Rate Limit | Monthly Quota |
-|------|------------|---------------|
-| Free | 60 req/min | 500 requests |
-| Pro | 60 req/min | 5,000 requests |
-
-- **Rate limits** are enforced per user
-- **Monthly quotas** reset on the 1st of each month
-- Use the `/v1/usage` endpoint to check your current usage
+- **Monthly quotas** are shared across all of an account's API keys and reset on the 1st of each month (UTC).
+- **Pro and Business** keep working past the quota. Extra requests are billed with your next renewal. As a safeguard against a leaked key, paid accounts pause at 10× their quota (`safety_limit_reached`) until you contact support.
+- **Rate limits** are per minute and, like the quota, shared across all of an account's API keys.
+- Use the `/v1/usage` endpoint to check your current usage. Manage your plan at [compresto.app/dashboard/billing](https://compresto.app/dashboard/billing).
 
 ## Response Codes
 
@@ -54,8 +54,10 @@ The API enforces per-user rate limits based on your subscription plan:
 | `200` | Success |
 | `400` | Bad request - invalid parameters |
 | `401` | Unauthorized - invalid or missing API key |
-| `429` | Rate limit exceeded (per-minute) or monthly quota exceeded |
+| `413` | File too large for your plan |
+| `429` | Per-minute rate limit exceeded, Free monthly quota used up (`quota_exceeded`), or paid safety limit reached (`safety_limit_reached`) |
 | `500` | Server error |
+| `503` | Server busy with other large images. Retry after the number of seconds in the `Retry-After` header |
 
 ## Support
 

@@ -176,7 +176,7 @@
             }
           },
           "413": {
-            "description": "File too large",
+            "description": "File too large for your plan (10MB Free, 50MB Pro, 100MB Business)",
             "content": {
               "application/json": {
                 "schema": {
@@ -195,7 +195,7 @@
             }
           },
           "429": {
-            "description": "Rate limit or quota exceeded",
+            "description": "Per-minute rate limit exceeded, Free monthly quota used up (quota_exceeded), or paid safety limit of 10x the quota reached (safety_limit_reached)",
             "content": {
               "application/json": {
                 "schema": {
@@ -238,6 +238,16 @@
                       "message": "URL fetch timed out after 5000ms"
                     }
                   }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Server busy with other large images. Retry after the number of seconds in the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -535,12 +545,20 @@
               },
               "limit": {
                 "type": "integer",
-                "description": "Monthly request limit"
+                "description": "Requests included in the plan each month"
               },
               "resetAt": {
                 "type": "string",
                 "format": "date-time",
-                "description": "When the monthly quota resets"
+                "description": "When the monthly quota resets (the 1st of next month, UTC)"
+              },
+              "overage": {
+                "type": "integer",
+                "description": "Requests past the included quota this month, billed per image on Pro and Business. Always 0 on Free"
+              },
+              "hardLimit": {
+                "type": "integer",
+                "description": "Requests allowed this month before the API returns 429: the quota on Free, 10x the quota on paid plans"
               }
             },
             "required": [
