@@ -371,7 +371,7 @@
     "/v1/usage": {
       "get": {
         "summary": "Get usage statistics",
-        "description": "Get current month's usage statistics for the authenticated API key.",
+        "description": "Get current month's usage statistics for the account that owns the authenticated API key. Usage and the monthly quota are shared across all of the account's API keys.",
         "operationId": "getUsage",
         "responses": {
           "200": {
