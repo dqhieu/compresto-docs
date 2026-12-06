@@ -50,7 +50,7 @@ Each result has these fields:
 | `0` | Success |
 | `1` | At least one file couldn't be compressed |
 | `2` | The command was written incorrectly |
-| `3` | You aren't signed in, or the license isn't valid |
+| `3` | You aren't signed in, or the license or Setapp membership isn't valid |
 | `4` | A required tool is missing |
 | `130` | You stopped the command with Control-C |
 
@@ -77,3 +77,5 @@ fi
 ## Signing in from a script
 
 `compresto auth login --key YOUR-LICENSE-KEY` signs in without a prompt. Each Mac you sign in on uses one device on your license, so sign out with `compresto auth logout` on machines you no longer use.
+
+A Setapp sign-in needs a browser, so it can't be scripted. Sign in once with `compresto auth login --setapp` (add `--no-browser` over SSH). Scripts on that Mac then keep working as long as `compresto` runs at least once every 30 days.

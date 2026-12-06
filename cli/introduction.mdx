@@ -12,14 +12,14 @@ compresto movie.mov
 ```
 
 <Note>
-The command-line tool is for macOS and needs a Compresto license, the same one you use for the Mac app. Setapp licenses can't be used with it.
+The command-line tool is for macOS and needs a Compresto license, the same one you use for the Mac app, or a Setapp membership.
 </Note>
 
 ## Quick start
 
 ```bash
 brew install dqhieu/tap/compresto
-compresto auth login
+compresto auth login        # with Setapp: compresto auth login --setapp
 compresto movie.mov
 ```
 
@@ -27,7 +27,7 @@ compresto movie.mov
 
 <CardGroup cols={2}>
   <Card title="Installation" icon="download" href="/cli/installation">
-    Install with Homebrew and sign in with your license.
+    Install with Homebrew and sign in with your license or Setapp membership.
   </Card>
   <Card title="Compress files" icon="file-zipper" href="/cli/compress-files">
     Compress videos, images, GIFs and PDFs, and convert between formats.

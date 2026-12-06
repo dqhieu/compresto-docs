@@ -6,13 +6,25 @@ icon: 'wrench'
 
 <AccordionGroup>
   <Accordion title="You need to log in first">
-    Run `compresto auth login`. See [License](/cli/license).
+    Run `compresto auth login`, or `compresto auth login --setapp` if you use Compresto through Setapp. See [License](/cli/license).
   </Accordion>
   <Accordion title="The license is no longer valid">
     The license was unlinked from this Mac, or it has expired or been disabled. Run `compresto auth login` to sign in again, and check your devices at [compresto.app/manage-license](https://compresto.app/manage-license).
   </Accordion>
   <Accordion title="This license key is not for Compresto">
     The key belongs to a different product. Use the key from your Compresto purchase email.
+  </Accordion>
+  <Accordion title="Your Setapp sign-in has expired">
+    A Setapp sign-in lasts 30 days from the last time you ran `compresto`. Run `compresto auth login --setapp` to sign in again.
+  </Accordion>
+  <Accordion title="Your Setapp membership does not include Compresto right now">
+    Setapp says your membership doesn't cover Compresto at the moment, usually because it has lapsed. Check your membership in Setapp. Once it's active again, `compresto` works without signing in again.
+  </Accordion>
+  <Accordion title="Setapp did not accept the sign-in code">
+    The code was already used, is more than 20 minutes old, was not pasted completely, or came from an earlier run of the command. Run `compresto auth login --setapp` again and use the new code.
+  </Accordion>
+  <Accordion title="Unknown flag: --setapp">
+    Your version is older than Setapp sign-in. Update with `brew upgrade compresto`.
   </Accordion>
   <Accordion title="A tool is not installed">
     Run `compresto doctor` to see what's missing. It prints the `brew install` command to fix it. Each tool is only needed for its own file types, so the rest keep working in the meantime.

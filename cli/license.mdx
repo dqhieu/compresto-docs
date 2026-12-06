@@ -1,15 +1,16 @@
 ---
 title: "License"
-description: "Sign in and out of the compresto command, and see how it shares your license with the Mac app."
+description: "Sign in and out of the compresto command with a license key or a Setapp membership, and see how it shares your license with the Mac app."
 icon: 'key'
 ---
 
-The command-line tool uses the same Compresto license as the Mac app.
+The command-line tool uses the same Compresto license as the Mac app. If you use Compresto through Setapp, it uses your Setapp membership instead.
 
 ```bash
-compresto auth login    # sign in
-compresto auth status   # show the signed-in license and devices used
-compresto auth logout   # sign out on this Mac
+compresto auth login            # sign in with a license key
+compresto auth login --setapp   # sign in with Setapp
+compresto auth status           # show the signed-in license and devices used
+compresto auth logout           # sign out on this Mac
 ```
 
 ## Sharing a device with the Mac app
@@ -22,25 +23,40 @@ If the app isn't activated on that Mac, you're asked for your license key and th
 To use both on one Mac, activate the app first, then run `compresto auth login`.
 </Tip>
 
+## Signing in with Setapp
+
+A Setapp membership has no license key. Sign in with your Setapp account instead:
+
+```bash
+compresto auth login --setapp
+```
+
+Setapp's sign-in page opens in your browser. When you finish there, the command-line tool is signed in. The Compresto app from Setapp doesn't need to be installed on that Mac.
+
+- **Over SSH, or on a Mac with no browser**: add `--no-browser`. Open the address it prints on any device, sign in, and paste the code from the page into the terminal.
+- **Staying signed in**: you stay signed in as long as you run `compresto` at least once every 30 days. After a longer break, sign in again.
+- **If your membership lapses**: compression stops, and works again by itself once the membership is active. You don't need to sign in again.
+
+<Note>
+If `--setapp` isn't recognised, update the command-line tool with `brew upgrade compresto`.
+</Note>
+
 ## Signing out
 
 `compresto auth logout` signs you out on this Mac.
 
 - If the command-line tool activated this Mac, the device is released from your license.
 - If it was sharing the app's activation, the app stays activated.
+- If you signed in with Setapp, there's no device to release.
 
 ## Where your key is stored
 
-Your license key is kept in the macOS Keychain.
+Your license key, or your Setapp sign-in, is kept in the macOS Keychain.
 
 ## Working offline
 
-Compresto checks your license online about once a day. If you're offline, it keeps working for 14 days from the last successful check.
+Compresto checks your license or Setapp membership online about once a day. If you're offline, it keeps working for 14 days from the last successful check.
 
 ## Manage your devices
 
-To see or remove the devices on your license, visit [compresto.app/manage-license](https://compresto.app/manage-license).
-
-<Note>
-Setapp licenses can't be used with the command-line tool, because they don't come with a license key.
-</Note>
+To see or remove the devices on your license, visit [compresto.app/manage-license](https://compresto.app/manage-license). Setapp memberships are managed in Setapp.
