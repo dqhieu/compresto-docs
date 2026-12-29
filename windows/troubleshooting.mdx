@@ -1,0 +1,58 @@
+---
+title: "Troubleshooting"
+description: "Fixes for common problems with Compresto for Windows."
+icon: 'wrench'
+---
+
+When a file fails, the reason is shown in red under its name. Point to it to read the full message. To try again, remove the file from the list, add it back and press **Compress**.
+
+## Setup and license
+
+<AccordionGroup>
+  <Accordion title="The setup didn't finish">
+    Compresto couldn't download its compression tools. Check your internet connection and press **Try Again**. On a work or school network, a firewall may be blocking `compresto.app`.
+  </Accordion>
+  <Accordion title="The compression tools are missing">
+    Close Compresto and open it again. It downloads the tools again before showing the main window. If this keeps happening, check whether your antivirus app is removing `ffmpeg.exe` or `ffprobe.exe`.
+  </Accordion>
+  <Accordion title="Activate your license to compress">
+    There's no valid license on this PC. Paste the key from your purchase email and press **Activate**. See [License](/windows/license).
+  </Accordion>
+  <Accordion title="My license key isn't accepted">
+    Copy the key straight from your purchase email. If all your devices are in use, press **Manage license** and remove one you no longer use.
+  </Accordion>
+  <Accordion title="This license key is not for Compresto">
+    The key belongs to a different product. Use the key from your Compresto purchase email.
+  </Accordion>
+  <Accordion title="Couldn't reach the license server">
+    Check your internet connection and try again.
+  </Accordion>
+</AccordionGroup>
+
+## Compressing
+
+<AccordionGroup>
+  <Accordion title="Nothing happens when I drop a file or folder">
+    Folders and file types that Compresto doesn't support are ignored, and so are files already in the list. See [Supported files](/windows/compress-files#supported-files).
+  </Accordion>
+  <Accordion title="A WebM, MPG or MPEG video fails">
+    Set **Output format** to **MP4**, **MOV** or **WebM** instead of **Same as input**. See [Output format](/windows/video-options#output-format).
+  </Accordion>
+  <Accordion title="An M4V or FLV video fails with H.265">
+    Set **Output format** to **MP4**, or **Codec** to **H.264**.
+  </Accordion>
+  <Accordion title="Couldn't make this video smaller, so the original was kept">
+    The video is already well compressed. Choose a lower quality or a smaller resolution. See [If the result is larger](/windows/video-options#if-the-result-is-larger).
+  </Accordion>
+  <Accordion title="An image got larger">
+    The original was already well compressed. Choose a lower quality, a smaller size, or **WebP** or **AVIF** as the format.
+  </Accordion>
+  <Accordion title="The Compress button is disabled">
+    Every file in the list has already been compressed or has failed. Add new files, or remove a file and add it again.
+  </Accordion>
+  <Accordion title="My compressed video doesn't play">
+    H.265 doesn't play in every app. Compress the original again with **Codec** set to **H.264** and **Output format** set to **MP4**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to us at [compresto.app/contact](https://compresto.app/contact) with the message shown under the file and your version from **Settings** > **About**.

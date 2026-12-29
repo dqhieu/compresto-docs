@@ -85,6 +85,35 @@
         ]
       },
       {
+        "tab": "Windows App Guides",
+        "icon": "windows",
+        "groups": [
+          {
+            "group": "Getting started",
+            "pages": [
+              "windows/introduction",
+              "windows/installation",
+              "windows/license"
+            ]
+          },
+          {
+            "group": "Usage",
+            "pages": [
+              "windows/compress-files",
+              "windows/video-options",
+              "windows/image-options",
+              "windows/output-files"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "windows/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "CLI",
         "icon": "terminal",
         "groups": [

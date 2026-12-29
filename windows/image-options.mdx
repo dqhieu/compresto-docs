@@ -1,0 +1,62 @@
+---
+title: "Image options"
+description: "Choose the quality, size and format of compressed images on Windows."
+icon: 'image'
+---
+
+These options are in the **Image** section of the right panel, which appears once you add an image.
+
+| Option | Default |
+| --- | --- |
+| **Image quality** | Highest |
+| **Image size** | Same as input |
+| **Image format** | Same as input |
+
+## Image quality
+
+| Quality | Best for |
+| --- | --- |
+| **Highest** | Archiving and print |
+| **High** | Professional use |
+| **Good** | Websites |
+| **Medium** | Social media |
+| **Acceptable** | Thumbnails and previews |
+
+For a PNG saved as PNG, the quality sets the number of colors, from 256 at **Highest** to 64 at **Acceptable**. A PNG with transparent areas keeps all its colors, so the quality makes no difference to it. Save it as **WebP** or **AVIF** to make it much smaller.
+
+<Warning>
+Unlike a video, an image can come out larger than the original, for example when it was already well compressed. The result then shows a plus, such as `+12%`, and the larger file is still saved. Try a lower quality or another format.
+</Warning>
+
+## Image size
+
+| Option | What it does |
+| --- | --- |
+| **Same as input** | Keeps the original dimensions |
+| **Percentage** | Scales the image. `50` makes each side half as long, and more than `100` enlarges it |
+| **Max width** | Limits the width in pixels |
+| **Max height** | Limits the height in pixels |
+| **Max long edge** | Limits the longer side in pixels |
+| **Max short edge** | Limits the shorter side in pixels |
+
+Proportions are always kept. The **Max** options never enlarge an image.
+
+## Image format
+
+| Format | Best for |
+| --- | --- |
+| **Same as input** | Keeping JPG, PNG, WebP and AVIF images in their format. BMP and TIFF images are saved as JPG |
+| **JPG** | Photos |
+| **PNG** | Graphics and screenshots |
+| **WebP** | Websites |
+| **AVIF** | The smallest files, in apps and browsers that support it |
+
+Transparency is kept in PNG, WebP and AVIF. JPG can't store it, so transparent areas become white.
+
+<Note>
+Compresto for Windows saves still images. Animated images aren't supported.
+</Note>
+
+## Keep the color profile
+
+Click the gear in the title bar and turn on **Preserve color profile (ICC)** under **Advanced** to keep an image's original color space, such as Display P3 or Adobe RGB. It works from JPG, PNG and WebP originals to JPG, PNG and WebP files, and may make them slightly larger.

@@ -1,0 +1,84 @@
+---
+title: "Video options"
+description: "Choose the format, quality, resolution, codec and audio of compressed videos on Windows."
+icon: 'video'
+---
+
+These options are in the **Video** section of the right panel, which appears once you add a video.
+
+| Option | Default |
+| --- | --- |
+| **Output format** | Same as input |
+| **Video quality** | Good |
+| **Video resolution** | Same as input |
+| **Codec** | H.264 |
+| **Remove audio** | Off |
+
+## Output format
+
+| Format | Best for |
+| --- | --- |
+| **Same as input** | Keeping the format of MP4, MOV and MKV videos |
+| **MP4** | Playing everywhere |
+| **MOV** | Apple devices and video editors |
+| **WebM** | Websites. Always uses the VP9 codec |
+
+<Warning>
+Choose **MP4**, **MOV** or **WebM** for **WebM**, **MPG** and **MPEG** videos. These formats can't hold the video or audio Compresto writes with **Same as input**, so compression fails. The same goes for **M4V** and **FLV** videos with the **H.265** codec.
+</Warning>
+
+<Tip>
+For older formats such as AVI, WMV and FLV, **MP4** gives you a file that plays in more apps.
+</Tip>
+
+## Video quality
+
+| Quality | CRF | Best for |
+| --- | --- | --- |
+| **Highest** | 10 | Archiving, when quality matters more than size |
+| **High** | 17 | High quality with a larger file |
+| **Good** | 23 | Most videos |
+| **Medium** | 27 | Sharing and social media |
+| **Acceptable** | 30 | Previews and the smallest files |
+| **Custom CRF** | 0–51 | Setting the exact value yourself |
+
+CRF is the number FFmpeg uses for quality: a lower number means better quality and a larger file. **Custom CRF** starts at 28.
+
+<Note>
+**Highest** gives you the best quality that is still smaller than the original, so the file may only shrink a little. It also takes longer, because the video is processed twice. Choose **Good** or lower to save more space.
+</Note>
+
+### If the result is larger
+
+A compressed video is always smaller than the original. If the quality you chose makes it larger, Compresto compresses it again to fit. If that doesn't work either, the file shows **Couldn't make this video smaller, so the original was kept.** and nothing is saved.
+
+This also applies when you change the format or remove the audio. Try a lower quality or resolution.
+
+## Video resolution
+
+| Resolution | What it does |
+| --- | --- |
+| **Same as input** | Keeps the original resolution |
+| **4K (2160p)** | Keeps the resolution of 1080p, 1440p, 4K and larger videos |
+| **1080p** | Makes larger videos 1080 pixels on the short side |
+| **720p** | Makes larger videos 720 pixels on the short side |
+| **Max long edge** | Limits the longer side to the number of pixels you enter (16–8192). Smaller videos aren't enlarged |
+
+Proportions are always kept. Portrait videos stay portrait: a 2160 × 3840 phone recording becomes 1080 × 1920 with **1080p**.
+
+<Tip>
+To make a video larger than 4K smaller, choose **Max long edge** and enter `3840`.
+</Tip>
+
+## Codec
+
+| Codec | Best for |
+| --- | --- |
+| **H.264** | Playing on nearly any device |
+| **H.265** | Smaller files at a similar quality. Slower to compress, and older devices and some browsers can't play it |
+
+With **WebM** as the output format, the codec is always VP9 and this option is locked.
+
+## Remove audio
+
+Turn on **Remove audio** to save the video without sound.

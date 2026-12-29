@@ -1,0 +1,52 @@
+---
+title: "Output files"
+description: "Choose where compressed files go, how they're named, whether originals are removed and which dates they keep."
+icon: 'folder-open'
+---
+
+The output folder is in the right panel of the main window. Everything else on this page is in **Settings**, which you open with the gear in the title bar.
+
+## Output folder
+
+| Option | Where files go |
+| --- | --- |
+| **Same as input** | Next to each original file (default) |
+| **Custom** | In one folder you choose. Press **Change** to pick another |
+
+Compresto never overwrites a file. If the name is taken, it adds a number, as in `video-compressed 1.mp4`.
+
+## File names
+
+**Output file name format** is the text added to the end of the original name. The default is `-compressed`, so `video.mp4` becomes `video-compressed.mp4`.
+
+You can use these variables:
+
+| Variable | Replaced with | Example |
+| --- | --- | --- |
+| `{timestamp}` | Current Unix timestamp | `1798443045` |
+| `{datetime}` | Current date and time | `2026-12-19T153045` |
+| `{date}` | Current date | `2026-12-19` |
+| `{time}` | Current time | `153045` |
+| `{quality}` | The quality you chose | `Good`, or `CRF28` for a custom CRF |
+| `{resolution}` | The resolution or size you chose | `FullHD`, `1920px`, `50%` or `Same` |
+
+For example, `_{quality}_{resolution}` turns `video.mp4` into `video_Good_FullHD.mp4`. The settings page shows two example names as you type.
+
+Characters that Windows doesn't allow in file names, such as `:` and `?`, are left out.
+
+## Remove originals
+
+Turn on **Remove input files after compressing** to move each original to the Recycle Bin once its compressed file is saved. If compression fails, the original stays where it is.
+
+To replace originals with their compressed versions, also leave **Output file name format** empty and keep **Output folder** on **Same as input**. A file that keeps its format then takes the original's name.
+
+<Warning>
+Compression lowers quality, so keep the originals you care about. An image's original is removed even if the compressed image came out larger.
+</Warning>
+
+## Keep the original dates
+
+Compressed files normally get the current date. Under **Advanced**, you can keep the original's dates instead:
+
+- **Retain creation date**
+- **Retain modification date**, so files stay in the same order when you sort by date modified in File Explorer

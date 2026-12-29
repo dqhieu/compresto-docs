@@ -1,0 +1,60 @@
+---
+title: "Compress files"
+description: "Add videos and images, compress them in a batch and see how much smaller they got."
+icon: 'file-zipper'
+---
+
+<Steps>
+  <Step title="Add files">
+    Drop videos and images onto the window, or click **Click to select videos or images**. You can mix both in one batch.
+
+    To add more, drop them in or press **Add…** next to **Input files**.
+
+    ![The empty Compresto window, with an area to drop videos and images](/images/windows-empty.png)
+  </Step>
+  <Step title="Choose the options">
+    The panel on the right shows a **Video** section when the list has videos, and an **Image** section when it has images. See [Video options](/windows/video-options) and [Image options](/windows/image-options).
+
+    The options apply to every file of that type in the list.
+
+    ![Five queued files, with the video and image options on the right](/images/windows-options.png)
+  </Step>
+  <Step title="Press Compress">
+    Files are compressed one at a time. The panel shows which file is being compressed, and each file has its own progress bar.
+
+    ![Compresto compressing the second of five files](/images/windows-compressing.png)
+  </Step>
+  <Step title="Check the results">
+    Each file shows its size before and after, for example `40.6 MB → 26.7 MB (−34%)`. Click the folder button to show the compressed file in File Explorer.
+
+    ![Five compressed files with their sizes before and after](/images/windows-results.png)
+  </Step>
+</Steps>
+
+Compressed files are saved next to the originals with `-compressed` added to the name. To change that, see [Output files](/windows/output-files).
+
+## Supported files
+
+| File type | Formats you can add | Formats you can save as |
+| --- | --- | --- |
+| Video | MP4, MOV, M4V, MKV, WebM, AVI, FLV, WMV, TS, MPG, MPEG | MP4, MOV, WebM |
+| Image | JPG, PNG, WebP, AVIF, BMP, TIFF | JPG, PNG, WebP, AVIF |
+
+Folders and other file types are ignored when you drop them. To compress a folder, open it, select the files inside and drop those.
+
+## While a batch is running
+
+- The options are locked until the batch finishes
+- You can add more files. They stay **Queued** until you press **Compress** again
+- You can take files that aren't being compressed right now off the list. Taking off a queued file doesn't cancel it: it's part of the batch that already started
+- There's no button to pause or stop a batch yet
+
+## Compress a file again
+
+A file that has finished isn't compressed again when you press **Compress**. To try different options, remove it from the list with the **✕** button, add it again and press **Compress**.
+
+**Clear** empties the whole list. Neither button deletes anything from your PC.
+
+<Note>
+The file list, the output folder and the video and image options go back to their defaults when you close Compresto. Your choices in **Settings** are kept.
+</Note>
